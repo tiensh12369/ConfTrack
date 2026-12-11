@@ -2,7 +2,7 @@
 
 **BK21+ CS Conference Deadline Tracker & Submission Planner**
 
-> **Live Demo:** https://tiensh12369.github.io/conftrack-bk21/
+> **Live Demo:** https://tiensh12369.github.io/ConfTrack/
 
 한국연구재단 **BK21+ Computer Science 분야 우수국제학술대회(BKCSA001–188)**의 정규(Full) · Short 논문 마감 일정, 분야별 재투고 플래너, 월별 개최 세계 지도를 한눈에 볼 수 있는 **단일 HTML 웹 앱**입니다.
 
