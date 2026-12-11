@@ -1,4 +1,6 @@
-# ConfTrack — BK21+ CS Conference Deadline Tracker & Submission Planner
+# ConfTrack
+
+**BK21+ CS Conference Deadline Tracker & Submission Planner**
 
 > **Live Demo:** https://tiensh12369.github.io/conftrack-bk21/
 
