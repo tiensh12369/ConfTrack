@@ -1,0 +1,31 @@
+{
+  "name": "ConfTrack — BK21+ CS Conference Tracker",
+  "short_name": "ConfTrack",
+  "description": "BK21+ CS 우수국제학술대회 정규·Short 논문 마감 트래커, 분야별 투고 플랜 & 개최 지도",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f9fc",
+  "theme_color": "#2f6bff",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
