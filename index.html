@@ -1651,9 +1651,20 @@ document.querySelectorAll("th button").forEach(b => b.addEventListener("click", 
   const k = b.dataset.k;
   sortDir = sortK === k ? -sortDir : 1; sortK = k;
   document.querySelectorAll("th button").forEach(x => x.removeAttribute("data-dir"));
-  b.dataset.dir = sortDir > 0 ? "asc" : "desc"; renderTable();
+  b.dataset.dir = sortDir > 0 ? "asc" : "desc"; renderTable(false); $("tablebox").scrollTop = 0;
 }));
-["q", "farea", "fif", "fst", "fshort", "fpast"].forEach(id => $(id).addEventListener("input", () => renderTable(false)));
+["q", "farea", "fif", "fst", "fshort"].forEach(id => $(id).addEventListener("input", () => {
+  renderTable(false);
+  $("tablebox").scrollTop = 0;
+}));
+$("fpast").addEventListener("input", () => {
+  if ($("fpast").checked) {
+    renderTable(false);
+    $("tablebox").scrollTop = 0;
+  } else {
+    renderTable(true);
+  }
+});
 $("btn-jump-today").addEventListener("click", () => scrollToToday(true));
 ["pf-if", "pf-conf", "pf-past"].forEach(id => $(id).addEventListener("input", renderPlanner));
 ["mf-area", "mf-if", "mf-prev"].forEach(id => $(id).addEventListener("input", renderMap));
