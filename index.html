@@ -82,6 +82,12 @@ th button[data-dir="asc"]::after { content: " ↑"; opacity: 1; color: var(--acc
 th button[data-dir="desc"]::after { content: " ↓"; opacity: 1; color: var(--accent); }
 tbody tr.row:nth-child(even of .row) { background: var(--zebra); }
 tbody tr.row:hover { background: var(--hover); }
+tbody tr.row.closed-row { background: #f4f6f9; }
+tbody tr.row.closed-row:hover { background: #edf1f7; }
+tbody tr.row.closed-row .abbr, tbody tr.row.closed-row .dl .date { color: var(--muted); }
+tbody tr.row.closed-row .dl .date { text-decoration: line-through; text-decoration-color: #aeb7c5; }
+tr.today-line td { background: #fff8eb; color: #9a5b00; font-size: 12.5px; font-weight: 700; padding: 6px 14px; border-top: 2px solid #f59e0b; border-bottom: 1px solid #f4d8a8; }
+.st-closed-up { background: #eef1f5; color: #526074; border: 1px solid #d5dde8; }
 tr.month td { position: sticky; top: 45px; z-index: 1; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 14px; padding: 7px 14px; border-bottom: 1px solid var(--line-strong); }
 .conf { min-width: 230px; max-width: 340px; }
 .abbr { font-weight: 700; font-size: 16px; }
@@ -320,9 +326,10 @@ a:hover { text-decoration: underline; }
       <label for="fif"><span id="lbl-if"></span><select id="fif"><option value=""></option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
       <label for="fst"><span id="lbl-st"></span><select id="fst"><option value=""></option><option value="confirmed"></option><option value="unannounced"></option><option value="none_in_window"></option></select></label>
       <label class="chk" for="fshort"><input type="checkbox" id="fshort"><span id="lbl-short"></span></label>
-      <label class="chk" for="fpast"><input type="checkbox" id="fpast" checked><span id="lbl-past"></span></label>
+      <label class="chk" for="fpast"><input type="checkbox" id="fpast"><span id="lbl-past"></span></label>
+      <button type="button" class="btn-sm hidden" id="btn-jump-today" style="margin-bottom:4px;padding:6px 11px;font-size:13px;"></button>
     </div>
-    <div class="tablebox">
+    <div class="tablebox" id="tablebox">
       <table>
         <thead><tr>
           <th><button data-k="abbr" id="th-abbr"></button></th>
@@ -461,6 +468,9 @@ const I18N = {
     monthFmt: d => `${d.slice(0, 4)}년 ${+d.slice(5, 7)}월`,
     dueToday: "오늘 마감",
     closed: "마감됨",
+    closedUpcoming: "마감 · 개최 예정",
+    todayLine: (d, n) => `▼ 오늘(${d}) 이후 마감 예정 — 위쪽 ${n}건은 투고 마감 후 개최 예정 학회입니다`,
+    jumpToday: "↓ 오늘 위치로",
     prevCap: est => `직전 회차${est ? ` · ${est.slice(0, 4)}년 ${+est.slice(5, 7)}월경 예상` : ""}`,
     estShort: d => `~${d.slice(0, 4)}-${d.slice(5, 7)} 예상`,
     prevEd: "직전 회차",
@@ -543,6 +553,9 @@ const I18N = {
     monthFmt: d => `${MON[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`,
     dueToday: "Due today",
     closed: "Closed",
+    closedUpcoming: "Closed · Upcoming",
+    todayLine: (d, n) => `▼ Upcoming deadlines from today (${d}) — ${n} closed-but-upcoming conferences above`,
+    jumpToday: "↓ Jump to today",
     prevCap: est => `Previous edition${est ? ` · expected ~${MON[+est.slice(5, 7) - 1]} ${est.slice(0, 4)}` : ""}`,
     estShort: d => `~${MON[+d.slice(5, 7) - 1]} ${d.slice(0, 4)} est.`,
     prevEd: "Previous edition",
@@ -750,6 +763,7 @@ function applyChrome() {
   $("fst").options[3].textContent = t.st.none_in_window;
   $("lbl-short").textContent = t.lblShort;
   $("lbl-past").textContent = t.lblPast;
+  $("btn-jump-today").textContent = t.jumpToday;
   $("th-abbr").textContent = t.th.abbr;
   $("th-area").textContent = t.th.area;
   $("th-if").textContent = t.th.if;
@@ -809,11 +823,15 @@ function rowHtml(r) {
   const kwText = isEn ? r.kw_en : r.kw;
   const noteText = isEn ? r.note_en : r.note;
   const src = r.source ? ` <a href="${esc(r.source)}" target="_blank" rel="noopener">${t.source}</a>` : "";
-  return `<tr class="row">
+  const isClosed = !!(r.paper_deadline && r.paper_deadline < TODAY && !(r.short_deadline && r.short_deadline >= TODAY));
+  const statusPill = isClosed
+    ? `<span class="pill st-closed-up">${t.closedUpcoming}</span>`
+    : `<span class="pill st-${r.status}">${t.st[r.status] || esc(r.status)}</span>`;
+  return `<tr class="row${isClosed ? " closed-row" : ""}">
     <td class="conf"><span class="abbr">${esc(r.abbr)}</span><span class="code">${r.code}</span><div class="name">${esc(r.name)}</div>${editionText ? `<div class="ed">${esc(editionText)}</div>` : ""}</td>
     <td class="kwcell"><span class="area">${esc(areaLabel(r.area))}</span><div class="kws">${(kwText || "").split(", ").map(k => `<span class="kw">${esc(k)}</span>`).join("")}</div></td>
     <td><span class="badge if" data-if="${r.if}">IF ${r.if}</span><span class="short ${r.if >= 2 ? "yes" : "no"}">${r.if >= 2 ? t.shortYes(r.short) : t.shortNo}</span></td>
-    <td><span class="pill st-${r.status}">${t.st[r.status] || esc(r.status)}</span></td>
+    <td>${statusPill}</td>
     <td class="dl">${dl}</td>
     <td><span class="date">${r.abstract_deadline || ""}</span></td>
     <td><span class="date">${r.notification || ""}</span></td>
@@ -822,22 +840,41 @@ function rowHtml(r) {
     <td class="note">${esc(noteText)}${src}</td></tr>`;
 }
 
-function renderTable() {
+function scrollToToday(smooth = false) {
+  const box = $("tablebox");
+  const anchor = $("today-anchor");
+  if (!box || !anchor) return;
+  const top = Math.max(0, anchor.offsetTop - 46);
+  box.scrollTo({ top, behavior: smooth ? "smooth" : "auto" });
+}
+
+function renderTable(autoScrollToday = false) {
   const t = I18N[lang];
   const q = $("q").value.trim().toLowerCase(), fi = $("fif").value, fs = $("fst").value, fa = $("farea").value;
   const onlyShort = $("fshort").checked, hidePast = $("fpast").checked;
-  let rows = DATA.filter(r =>
-    (!q || r.searchText.includes(q)) && (!fa || r.area === fa) &&
-    (!fi || r.if == fi) && (!fs || r.status === fs) && (!onlyShort || r.if >= 2) &&
-    (!hidePast || !r.paper_deadline || r.paper_deadline >= TODAY || (r.short_deadline && r.short_deadline >= TODAY)));
+  let rows = DATA.filter(r => {
+    const confEnd = r.conf_end || r.conf_start;
+    const isConfEnded = !!(confEnd && confEnd < TODAY);
+    if (isConfEnded && r.paper_deadline && r.paper_deadline < TODAY) return false;
+    const isOpen = !r.paper_deadline || r.paper_deadline >= TODAY || (r.short_deadline && r.short_deadline >= TODAY);
+    return (!q || r.searchText.includes(q)) && (!fa || r.area === fa) &&
+      (!fi || r.if == fi) && (!fs || r.status === fs) && (!onlyShort || r.if >= 2) &&
+      (!hidePast || isOpen);
+  });
   rows.sort((a, b) => {
     let x = sortK === "area" ? areaLabel(a.area) : (a[sortK] ?? "");
     let y = sortK === "area" ? areaLabel(b.area) : (b[sortK] ?? "");
     if (x === "") x = "~"; if (y === "") y = "~";
     return (x > y ? 1 : x < y ? -1 : a.code.localeCompare(b.code)) * sortDir;
   });
-  let html = "", lastM = null;
+  const showTodayDivider = sortK === "sortdl" && sortDir === 1;
+  const closedAbove = showTodayDivider ? rows.filter(r => r.sortdl < TODAY).length : 0;
+  let html = "", lastM = null, insertedToday = false;
   for (const r of rows) {
+    if (showTodayDivider && closedAbove > 0 && !insertedToday && r.sortdl >= TODAY) {
+      html += `<tr class="today-line" id="today-anchor"><td colspan="10">${t.todayLine(TODAY, closedAbove)}</td></tr>`;
+      insertedToday = true;
+    }
     if (sortK === "sortdl") {
       const m = r.sortdl === "9999" ? "9999" : r.sortdl.slice(0, 7);
       if (m !== lastM) { html += `<tr class="month"><td colspan="10">${monthLabel(r.sortdl === "9999" ? "9999" : r.sortdl)}</td></tr>`; lastM = m; }
@@ -845,9 +882,11 @@ function renderTable() {
     html += rowHtml(r);
   }
   $("tb").innerHTML = rows.length ? html : `<tr><td colspan="10" class="empty">${t.empty}</td></tr>`;
+  $("btn-jump-today").classList.toggle("hidden", !insertedToday);
   const codes = new Set(DATA.map(r => r.code));
   const by = s => new Set(DATA.filter(r => r.status === s).map(r => r.code)).size;
   $("stats").innerHTML = t.stats(codes.size, by("confirmed"), by("unannounced"), by("none_in_window"), rows.length);
+  if (autoScrollToday && insertedToday) requestAnimationFrame(() => scrollToToday(false));
 }
 
 function getPlannerRows() {
@@ -1477,7 +1516,8 @@ document.querySelectorAll("th button").forEach(b => b.addEventListener("click", 
   document.querySelectorAll("th button").forEach(x => x.removeAttribute("data-dir"));
   b.dataset.dir = sortDir > 0 ? "asc" : "desc"; renderTable();
 }));
-["q", "farea", "fif", "fst", "fshort", "fpast"].forEach(id => $(id).addEventListener("input", renderTable));
+["q", "farea", "fif", "fst", "fshort", "fpast"].forEach(id => $(id).addEventListener("input", () => renderTable(false)));
+$("btn-jump-today").addEventListener("click", () => scrollToToday(true));
 ["pf-if", "pf-conf", "pf-past"].forEach(id => $(id).addEventListener("input", renderPlanner));
 ["mf-area", "mf-if", "mf-prev"].forEach(id => $(id).addEventListener("input", renderMap));
 $("btn-copy-plan").addEventListener("click", copyMyPlan);
@@ -1495,7 +1535,7 @@ applyChrome();
   }
   const v = sp.get("view");
   if (v === "planner" || v === "map") setView(v);
-  else renderTable();
+  else renderTable(true);
 })();
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
