@@ -54,4 +54,5 @@
 - **기준 목록**: 한국연구재단 BK21+ Computer Science 우수국제학술대회 목록 (`BKCSA001–188`)
 - **조사 기간**: 2026-11-19 ~ 2027-11-19 (최근 데이터 갱신: `2026-12-21`)
 - **지도 데이터**: Natural Earth 110m Countries (Public Domain)
+- **채택률 통계**: [Xovee/cs-conf-stats](https://github.com/Xovee/cs-conf-stats) (MIT License, 주요 92개 학회 최근 채택률·투고/채택 편수 및 3개년 추이)
 - 일정은 학회 공식 페이지를 우선으로 조사했으나 변동될 수 있으므로, 투고 전 비고의 공식 출처 링크에서 최종 확인하시기 바랍니다.
