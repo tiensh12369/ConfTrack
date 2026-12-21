@@ -286,6 +286,106 @@ a:hover { text-decoration: underline; }
 .m-venue-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
 .m-venue-city { font-size: 12.5px; font-weight: 600; color: var(--fg); }
 .m-venue-meta { font-size: 12px; color: var(--muted); font-family: var(--font-mono); display: flex; justify-content: space-between; gap: 6px; }
+
+/* Mobile Responsive Layout (<= 820px): native card list, zero horizontal scroll */
+@media (max-width: 820px) {
+  html, body { overflow-x: hidden; width: 100%; }
+  .wrap { padding-block: 14px 32px; gap: 12px; width: 100%; max-width: 100vw; grid-template-columns: minmax(0, 1fr); }
+  .wrap > *, #table-view, #table-view > * { min-width: 0; max-width: 100%; }
+  #table-view { grid-template-columns: minmax(0, 1fr); }
+  header { gap: 8px 10px; align-items: center; }
+  .head-text { flex: 1 1 200px; min-width: 0; }
+  h1 { font-size: 1.3rem; }
+  .brand-mark { width: 28px; height: 28px; border-radius: 7px; }
+  .sub { font-size: 12.5px; }
+  .lang-btn { font-size: 12px; padding: 4px 9px; }
+  .view-bar { gap: 6px; }
+  .view-tabs { width: 100%; justify-content: space-between; gap: 2px; }
+  .view-tab { flex: 1 1 0; justify-content: center; font-size: 13px; padding: 8px 4px 9px; white-space: nowrap; }
+  .stats { width: 100%; font-size: 11.5px; gap: 4px 9px; padding-bottom: 8px; }
+  .stat-sep { display: none; }
+
+  .controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px 7px; padding: 11px; align-items: end; }
+  .controls > * { min-width: 0; }
+  .controls label[for="q"] { grid-column: 1 / -1; }
+  .controls input[type=search] { width: 100%; font-size: 14px; }
+  .controls select { width: 100%; font-size: 13px; padding: 6px 4px; }
+  .controls label.chk { grid-column: 1 / -1; padding-bottom: 0; font-size: 13px; }
+  #btn-jump-today { grid-column: 1 / -1; justify-self: start; margin-bottom: 0 !important; }
+
+  .tablebox { max-height: 74vh; overflow-y: auto; overflow-x: hidden; background: transparent; border: 0; box-shadow: none; border-radius: 0; position: relative; width: 100%; }
+  table, tbody { display: block; width: 100%; min-width: 0; }
+  thead { display: none; }
+  tbody { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+
+  tr.month { display: block; border-radius: 9px; overflow: hidden; margin-top: 6px; }
+  tr.month td { display: block; position: static; padding: 7px 12px; font-size: 13.5px; border: 1px solid #d3e1ff; border-radius: 9px; }
+  tr.today-line { display: block; }
+  tr.today-line td { display: block; border-radius: 9px; border: 1.5px solid #f59e0b; padding: 8px 12px; font-size: 12.5px; line-height: 1.45; }
+
+  tbody tr.row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 10px;
+    background: var(--surface) !important;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 13px;
+    box-shadow: 0 1px 3px rgba(24,33,51,0.04);
+  }
+  tbody tr.row.closed-row { background: #f4f6f9 !important; border-color: #dde3ec; }
+  tbody tr.row td { display: block; padding: 0; border: 0; min-width: 0; max-width: none; }
+
+  tbody tr.row td.conf { grid-column: 1 / -1; order: 1; }
+  tbody tr.row td.conf .abbr { font-size: 17px; }
+  tbody tr.row td.conf .name { font-size: 12.5px; }
+  tbody tr.row td.conf .ed { font-size: 12.5px; margin-top: 2px; }
+
+  tbody tr.row td.c-if { grid-column: 1 / 2; order: 2; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  tbody tr.row td.c-if .short { margin-top: 0; font-size: 11.5px; }
+  tbody tr.row td.c-st { grid-column: 2 / 3; order: 2; text-align: right; }
+
+  tbody tr.row td.dl {
+    grid-column: 1 / -1; order: 3;
+    background: #f6f9ff; border: 1px solid #dce7ff; border-radius: 9px;
+    padding: 9px 11px;
+  }
+  tbody tr.row.closed-row td.dl { background: #edf1f6; border-color: #d8e0eb; }
+  tbody tr.row td.dl::before {
+    content: attr(data-lbl);
+    display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 3px;
+  }
+  tbody tr.row td.dl br { display: none; }
+  tbody tr.row td.dl .date { font-size: 15px; margin-right: 7px; }
+  tbody tr.row td.dl .dday { margin-top: 0; vertical-align: 1px; }
+  tbody tr.row td.dl .short-dl { display: flex; width: fit-content; margin-top: 6px; }
+
+  tbody tr.row td.c-meta {
+    order: 4; background: var(--zebra); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px;
+  }
+  tbody tr.row td.c-meta.is-empty { display: none; }
+  tbody tr.row td.c-meta::before {
+    content: attr(data-lbl);
+    display: block; font-size: 11px; font-weight: 600; color: var(--faint); margin-bottom: 2px;
+  }
+  tbody tr.row td.c-meta .date { font-size: 13px; }
+  tbody tr.row td.c-meta .place { font-size: 13px; }
+
+  tbody tr.row td.kwcell { grid-column: 1 / -1; order: 5; padding-top: 4px; }
+  tbody tr.row td.kwcell .area { margin-bottom: 4px; }
+  tbody tr.row td.kwcell .kw { font-size: 11.5px; padding: 2px 6px; }
+
+  tbody tr.row td.note {
+    grid-column: 1 / -1; order: 6; font-size: 12.5px; line-height: 1.5;
+    padding-top: 7px; border-top: 1px dashed var(--line);
+  }
+  tbody tr.row td.note.is-empty { display: none; }
+
+  .m-cards { grid-template-columns: 1fr; }
+  .track-chip { font-size: 12.5px; padding: 5px 10px; }
+  .myplan { position: static; }
+  .map-side { max-height: 380px; }
+}
 </style>
 </head>
 <body>
@@ -830,21 +930,22 @@ function rowHtml(r) {
   return `<tr class="row${isClosed ? " closed-row" : ""}">
     <td class="conf"><span class="abbr">${esc(r.abbr)}</span><span class="code">${r.code}</span><div class="name">${esc(r.name)}</div>${editionText ? `<div class="ed">${esc(editionText)}</div>` : ""}</td>
     <td class="kwcell"><span class="area">${esc(areaLabel(r.area))}</span><div class="kws">${(kwText || "").split(", ").map(k => `<span class="kw">${esc(k)}</span>`).join("")}</div></td>
-    <td><span class="badge if" data-if="${r.if}">IF ${r.if}</span><span class="short ${r.if >= 2 ? "yes" : "no"}">${r.if >= 2 ? t.shortYes(r.short) : t.shortNo}</span></td>
-    <td>${statusPill}</td>
-    <td class="dl">${dl}</td>
-    <td><span class="date">${r.abstract_deadline || ""}</span></td>
-    <td><span class="date">${r.notification || ""}</span></td>
-    <td>${conf}</td>
-    <td class="loccell">${loc}</td>
-    <td class="note">${esc(noteText)}${src}</td></tr>`;
+    <td class="c-if"><span class="badge if" data-if="${r.if}">IF ${r.if}</span><span class="short ${r.if >= 2 ? "yes" : "no"}">${r.if >= 2 ? t.shortYes(r.short) : t.shortNo}</span></td>
+    <td class="c-st">${statusPill}</td>
+    <td class="dl" data-lbl="${esc(t.th.sortdl)}">${dl}</td>
+    <td class="c-meta${r.abstract_deadline ? "" : " is-empty"}" data-lbl="${esc(t.th.abstract)}"><span class="date">${r.abstract_deadline || "—"}</span></td>
+    <td class="c-meta${r.notification ? "" : " is-empty"}" data-lbl="${esc(t.th.notif)}"><span class="date">${r.notification || "—"}</span></td>
+    <td class="c-meta${conf ? "" : " is-empty"}" data-lbl="${esc(t.th.conf)}">${conf || '<span class="cap">—</span>'}</td>
+    <td class="loccell c-meta" data-lbl="${esc(t.th.loc)}">${loc}</td>
+    <td class="note${noteText || src ? "" : " is-empty"}">${esc(noteText)}${src}</td></tr>`;
 }
 
 function scrollToToday(smooth = false) {
   const box = $("tablebox");
   const anchor = $("today-anchor");
   if (!box || !anchor) return;
-  const top = Math.max(0, anchor.offsetTop - 46);
+  const isMobile = window.matchMedia("(max-width: 820px)").matches;
+  const top = Math.max(0, anchor.offsetTop - (isMobile ? 6 : 46));
   box.scrollTo({ top, behavior: smooth ? "smooth" : "auto" });
 }
 
