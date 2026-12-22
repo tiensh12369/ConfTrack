@@ -1,4 +1,4 @@
-const CACHE_NAME = "conftrack-v9";
+const CACHE_NAME = "conftrack-v10";
 const CORE_ASSETS = [
   "./",
   "./index.html",
