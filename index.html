@@ -76,8 +76,10 @@ input:focus-visible, select:focus-visible, th button:focus-visible, a:focus-visi
 
 /* Main Table */
 .tablebox { overflow: auto; max-height: 78vh; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 1px 3px rgba(24, 33, 51, 0.05); }
-table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 1060px; font-variant-numeric: tabular-nums; }
-th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 960px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th:first-child, td:first-child { padding-left: 12px; }
+th:last-child, td:last-child { padding-right: 14px; }
 th { position: sticky; top: 0; background: #f2f5fa; font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; z-index: 2; border-bottom: 1px solid var(--line-strong); }
 th button { all: unset; cursor: pointer; }
 th button::after { content: " ↕"; opacity: .35; }
@@ -92,12 +94,12 @@ tbody tr.row.closed-row .dl .date { text-decoration: line-through; text-decorati
 tr.today-line td { background: #fff8eb; color: #9a5b00; font-size: 12.5px; font-weight: 700; padding: 6px 14px; border-top: 2px solid #f59e0b; border-bottom: 1px solid #f4d8a8; }
 .st-closed-up { background: #eef1f5; color: #526074; border: 1px solid #d5dde8; }
 tr.month td { position: sticky; top: 45px; z-index: 1; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 14px; padding: 7px 14px; border-bottom: 1px solid var(--line-strong); }
-.conf { min-width: 190px; max-width: 260px; }
+.conf { min-width: 165px; max-width: 225px; }
 .abbr { font-weight: 700; font-size: 15px; }
 .code { font-family: var(--font-mono); font-size: 11.5px; color: var(--faint); margin-left: 6px; }
 .name { color: var(--muted); font-size: 12px; line-height: 1.38; margin-top: 2px; }
 .ed { color: var(--muted); font-size: 12px; margin-top: 2px; }
-.kwcell { min-width: 185px; max-width: 245px; }
+.kwcell { min-width: 160px; max-width: 215px; }
 .area { display: inline-block; font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
 .kws { display: flex; flex-wrap: wrap; gap: 4px; }
 .kw { font-size: 11.5px; line-height: 1.35; background: #f1f4f9; color: #36404f; border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; }
@@ -131,7 +133,7 @@ tr.month td { position: sticky; top: 45px; z-index: 1; background: var(--accent-
 .sm { font-size: 13px; color: var(--muted); }
 .loccell { min-width: 115px; max-width: 165px; }
 .place { font-weight: 600; font-size: 13px; line-height: 1.4; }
-.note { color: var(--muted); font-size: 12px; line-height: 1.45; min-width: 150px; max-width: 230px; overflow-wrap: anywhere; }
+.note { color: var(--muted); font-size: 12px; line-height: 1.45; min-width: 135px; max-width: 215px; overflow-wrap: anywhere; }
 .note a { font-weight: 600; white-space: nowrap; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
